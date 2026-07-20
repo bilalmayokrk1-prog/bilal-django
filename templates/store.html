@@ -2,17 +2,87 @@
 {% load static %}
 
 {% block content %}
+<style>
+.product__item__text h6,
+.product__item__text h6 a {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #111 !important;
+}
+
+.product__item__text .add-cart {
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #e53637 !important;
+    margin: 8px 0;
+}
+<style>
+.product-search-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 0 35px 0;
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.product-search-input {
+    flex: 1;
+    height: 48px;
+    border: none;
+    outline: none;
+    padding: 0 16px;
+    font-size: 15px;
+    color: #111111;
+    background: transparent;
+}
+
+.product-search-input::placeholder {
+    color: #999999;
+}
+
+.product-search-btn {
+    width: 55px;
+    height: 48px;
+    border: none;
+    background: #111111;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.product-search-btn:hover {
+    background: #e53637;
+}
+</style>
+</style>
+
 <section class="breadcrumb-option">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="breadcrumb__text">
-                        <h4>Shop</h4>
+                   {% if 'search' in request.path %}
+                       <div class="breadcrumb__text">
+                        <h4>Search Page</h4>
                         <div class="breadcrumb__links">
                             <a href="./index.html">Home</a>
-                            <span>Shop</span>
+                            <span>Shope</span>
                         </div>
                     </div>
+                    {% else %}
+                       <div class="breadcrumb__text">
+                        <h4>Our store</h4>
+                        <div class="breadcrumb__links">
+                            <a href="./index.html">Home</a>
+                            <span>Shope</span>
+                        </div>
+                    </div>
+                    {% endif%}
                 </div>
             </div>
         </div>
@@ -24,10 +94,19 @@
                     <div class="col-lg-3">
                         <div class="shop__sidebar">
                             <div class="shop__sidebar__search">
-                                <form action="#">
-                                    <input type="text" placeholder="Search...">
-                                    <button type="submit"><span class="icon_search"></span></button>
-                                </form>
+                                <form action="{% url 'search' %}" method="GET" class="product-search-form">
+    <input
+        type="text"
+        name="keyword"
+        class="product-search-input"
+        placeholder="Search products..."
+        value="{{ request.GET.keyword }}"
+    >
+
+    <button type="submit" class="product-search-btn">
+        <i class="fa fa-search"></i>
+    </button>
+</form>
                             </div>
                             <div class="shop__sidebar__accordion">
                                 <div class="accordion" id="accordionExample">
@@ -201,61 +280,119 @@
                             </div>
                         </div>
                         <div class="row">
+                            {% if products %}
                           {% for product in products %}
                             <div class="col-lg-4 col-md-6 col-sm-6">
                                 <div class="product__item">
 
-                                     <div class="product__item__pic set-bg" data-setbg="{{product.images.url}}" onclick="window.location='{{product.get_url}}'">
+                                 <div class="product__item__pic set-bg"  data-setbg="{{ product.images.url }}"  onclick="window.location='{{ product.get_url }}'">
 
+                                       <span class="label">New</span>
 
+                                       <ul class="product__hover">
+                                     <li>
+                                       <a href="#"> <img src="{% static 'img/icon/heart.png' %}" alt=""> </a>
+                                     </li>
 
-                                        <ul class="product__hover">
-                                            <li><a href="#"><img src="{% static 'img/icon/heart.png'%}" alt=""></a></li>
-                                            <li><a href="#"><img src="{% static 'img/icon/compare.png'%}" alt=""> <span>Compare</span></a>
-                                            </li>
-                                            <li><a href="#"> <img src="{% static 'img/icon/search.png'%}" alt=""></a></li>
-                                        </ul>
-                                    </div>
+                 <li>
+                    <a href="#">
+                         <img src="{% static 'img/icon/compare.png' %}" alt="">
+                        <span>Compare</span>
+                    </a>
+                </li>
 
-                                    <div class="product__item__text">
-                                  <h6 style="Color:red; font-size:18px;">
-                                    <a href="{{product.get_url}}">{{product.product_name}}</a>
-                                  </h6>
-                                        <a href="{{product.get_url}}" class="btn btn-block btn-primary"> Add To Cart</a>
-                                        <div class="rating">
-                                            <i class="fa fa-star-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                            <i class="fa fa-star-o"></i>
-                                        </div>
-                                      <h5> {{product.price}}</h5>
-                                        <div class="product__color__select">
-                                            <label for="pc-4">
-                                                <input type="radio" id="pc-4">
-                                            </label>
-                                            <label class="active black" for="pc-5">
-                                                <input type="radio" id="pc-5">
-                                            </label>
-                                            <label class="grey" for="pc-6">
-                                                <input type="radio" id="pc-6">
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <li>
+                    <a href="{{ product.get_url }}">
+                        <img src="{% static 'img/icon/search.png' %}" alt="">
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="product__item__text">
+
+            <h6>
+                <a href="{{ product.get_url }}">
+                    {{ product.product_name }}
+                </a>
+            </h6>
+
+            <a href="{{ product.get_url }}" class="btn btn-block btn-primary">  views details </a>
+
+            <div class="rating">
+                <i class="fa fa-star-o"></i>
+                <i class="fa fa-star-o"></i>
+                <i class="fa fa-star-o"></i>
+                <i class="fa fa-star-o"></i>
+                <i class="fa fa-star-o"></i>
+            </div>
+
+            <h5>Rs. {{ product.price }}</h5>
+
+            <div class="product__color__select">
+                <label for="pc-{{ product.id }}-1">
+                    <input type="radio" id="pc-{{ product.id }}-1">
+                </label>
+
+                <label class="active black" for="pc-{{ product.id }}-2">
+                    <input type="radio" id="pc-{{ product.id }}-2">
+                </label>
+
+                <label class="grey" for="pc-{{ product.id }}-3">
+                    <input type="radio" id="pc-{{ product.id }}-3">
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+</div>
                           {% endfor %}
-                        <div class="row">
-                            <div class="col-lg-12">
-                                <div class="product__pagination">
-                                    <a class="active" href="#">1</a>
-                                    <a href="#">2</a>
-                                    <a href="#">3</a>
-                                    <span>...</span>
-                                    <a href="#">21</a>
-                                </div>
-                            </div>
-                        </div>
+                          {% else %}
+                          <div ><h2>No Result Found.please try again </h2></div>
+                          {% endif %}
+                      <nav aria-label="Page navigation example">
+    {% if products.has_other_pages %}
+                        <ul class="pagination justify-content-center">
+
+               <!-- Previous -->
+        {% if products.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ products.previous_page_number }}">  Previous </a>
+               </li>
+        {% else %}
+            <li class="page-item disabled">
+            <a class="page-link" href="#">Previous</a>
+            </li>
+        {% endif %}
+
+        <!-- Page Numbers -->
+        {% for i in products.paginator.page_range %}
+            {% if products.number == i %}
+                <li class="page-item active">
+                    <a class="page-link" href="#">{{ i }}</a>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                </li>
+            {% endif %}
+    {% endfor %}
+
+        <!-- Next -->
+        {% if products.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ products.next_page_number }}">Next </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+            <a class="page-link" href="#">Next</a>
+        </li>
+        {% endif %}
+
+    </ul>
+    {% endif %}
+</nav>
                     </div>
                 </div>
             </div>
