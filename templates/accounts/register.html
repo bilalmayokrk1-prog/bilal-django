@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7 col-md-9">
+
+                <div class="card shadow p-5">
+                    {% include 'include/alert.html'%}
+
+                    <div class="text-center mb-4">
+                        <h2>Create Account</h2>
+                        <p>Register your account</p>
+                    </div>
+
+                    <form method="POST" action="{% url 'register' %}">
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label>First Name</label>
+                                {{ form.first_name }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Last Name</label>
+                                {{ form.last_name }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Email Address</label>
+                                {{ form.email }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Phone Number</label>
+                                {{ form.phone_number }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Password</label>
+                                {{ form.password }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Confirm Password</label>
+                                {{form.confirm_password}}
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" required>
+                                    <label class="form-check-label">
+                                        I agree to the Terms & Conditions
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="site-btn w-100">
+                                    Register
+                                </button>
+                                 {{form.errors}}
+                                 {{form.non_field_error}}
+                            </div>
+                            
+
+                            <div class="col-12 text-center mt-3">
+                                Already have an account? <a href="{% url 'login' %}">Login</a>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

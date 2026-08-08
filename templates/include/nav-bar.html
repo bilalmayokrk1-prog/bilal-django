@@ -1,0 +1,163 @@
+{% load static %}
+<style>
+    .nav-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+.nav-search-form {
+    display: flex;
+    align-items: center;
+    width: 150px;
+    height: 34px;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.nav-search-form input {
+    width: 110px;
+    min-width: 0;
+    height: 32px;
+    border: none;
+    outline: none;
+    padding: 0 5px 0 12px;
+    font-size: 12px;
+    background: transparent;
+}
+
+.nav-search-form button {
+    width: 35px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.nav-action-icon {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 34px;
+    color: #111111;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.cart-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #e53637;
+    color: white;
+    font-size: 10px;
+    line-height: 17px;
+    text-align: center;
+}
+</style>
+<!-- Header Section Begin -->
+<header class="header">
+  <div class="header__top">
+      <div class="container">
+          <div class="row">
+              <div class="col-lg-6 col-md-7">
+                  <div class="header__top__left">
+                      <p>Free shipping, 30-day return or refund guarantee.</p>
+                  </div>
+              </div>
+              <div class="col-lg-6 col-md-5">
+                {% if user.id is None %}
+                  <small  style="color: white;">WELCOME GUEST</small>
+                  <div class="header__top__right">
+                      <div class="header__top__links">
+                          <a href="{% url 'login' %}">Sign in</a>
+                          <a href="{% url 'register' %}">Register</a>
+                          <a href="#">FAQs</a>
+                      </div>
+                {% else %}
+                   <small  style="color: white;">Welcome {{user.first_name}}</small>
+                  <div class="header__top__right">
+                      <div class="header__top__links">
+                          <a href="{% url 'dashboard' %}">Dashboard</a>
+                          <a href="{% url 'logout' %}">Logout</a>
+                          <a href="#">FAQs</a>
+                      </div>
+                {% endif%}
+                      <div class="header__top__hover">
+                          <span>Usd <i class="arrow_carrot-down"></i></span>
+                          <ul>
+                              <li>USD</li>
+                              <li>EUR</li>
+                              <li>USD</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="container">
+      <div class="row">
+          <div class="col-lg-3 col-md-3">
+              <div class="header__logo">
+                  <a href="{% url 'home'%}"><img src="{% static 'img/logo.png' %}" alt=""></a>
+              </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+              <nav class="header__menu mobile-menu">
+                  <ul>
+                      <li class="active"><a href="{% url 'home'%}">Home</a></li>
+                      <li><a href="{% url 'store'%}">Shop</a></li>
+                      <li><a href="#">Pages</a>
+                          <ul class="dropdown">
+                              <li><a href="./about.html">About Us</a></li>
+                              <li><a href="./shop-details.html">Shop Details</a></li>
+                              <li><a href="./shopping-cart.html">Shopping Cart</a></li>
+                              <li><a href="./checkout.html">Check Out</a></li>
+                              <li><a href="./blog-details.html">Blog Details</a></li>
+                          </ul>
+                      </li>
+                      <li><a href="./blog.html">Blog</a></li>
+                      <li><a href="./contact.html">Contacts</a></li>
+                  </ul>
+              </nav>
+          </div>
+         <div class="header__nav__option nav-actions">
+
+    <form action="{% url 'search' %}" method="GET" class="nav-search-form" method="get">
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search..."
+            value="{{ request.GET.keyword }}"
+        >
+        <button type="submit">
+            <i class="fa fa-search"></i>
+        </button>
+    </form>
+
+    <a href="#" class="nav-action-icon">
+        <i class="fa fa-heart-o"></i>
+    </a>
+
+    <a href="{% url 'cart' %}" class="nav-action-icon cart-icon-link">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="cart-count">{{ cart_count }}</span>
+    </a>
+
+</div>
+      </div>
+      <div class="canvas__open"><i class="fa fa-bars"></i></div>
+  </div>
+</header>
